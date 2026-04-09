@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Business & Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lustria&family=Mulish:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #064e3b; 
+            --primary-light: #ecfdf5;
+            --accent: #10b981;
+            --dark: #022c22;
+            --text-main: #1f2937;
+            --bg: #fcfdfc;
+            --card-bg: #ffffff;
+            --border: rgba(0,0,0,0.05);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        [data-theme="dark"] {
+            --primary: #34d399; 
+            --primary-light: #064e3b;
+            --accent: #10b981;
+            --dark: #fcfdfc;
+            --text-main: #d1d5db;
+            --bg: #033226; 
+            --card-bg: #044434;
+            --border: rgba(255,255,255,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Mulish', sans-serif; background-color: var(--bg); color: var(--text-main); line-height: 1.7; transition: background-color 0.3s ease; }
+        h1, h2, h3, .logo { font-family: 'Lustria', serif; color: var(--dark); }
+
+        header { position: fixed; top: 0; width: 100%; z-index: 1000; background: var(--bg); opacity: 0.98; backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+        nav { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 2rem; }
+        .logo { font-size: 1.4rem; color: var(--primary); text-decoration: none; font-weight: bold; }
+        
+        .nav-right { display: flex; align-items: center; gap: 2rem; }
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav ul li a { text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; transition: var(--transition); }
+        nav ul li a:hover { color: var(--accent); }
+
+        #theme-toggle {
+            background: none; border: 1px solid var(--border); color: var(--text-main);
+            padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 0.75rem; font-weight: 700;
+        }
+
+        #backToTop {
+            position: fixed; bottom: 30px; right: 30px; z-index: 99;
+            border: none; outline: none; background-color: var(--primary); color: white;
+            cursor: pointer; padding: 15px; border-radius: 50%; font-size: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: 0.3s;
+            opacity: 0; visibility: hidden; width: 50px; height: 50px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        #backToTop.show { opacity: 1; visibility: visible; }
+
+        section { padding: 120px 2rem; max-width: 1000px; margin: 0 auto; }
+        .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; animation: fadeIn 1.2s ease; }
+        .hero h1 { font-size: clamp(3rem, 8vw, 5rem); line-height: 1.1; margin-bottom: 1rem; }
+        
+        .card { background: var(--card-bg); padding: 2.5rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03); margin-bottom: 2.5rem; transition: var(--transition); }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+        
+        .label { font-size: 0.7rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 0.5rem; }
+        .tag { display: inline-block; background: var(--primary-light); color: var(--primary); padding: 0.3rem 0.8rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; margin: 0.3rem 0.3rem 0.3rem 0; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } nav ul { display: none; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="#home" class="logo">PORTFOLIO.</a>
+        <div class="nav-right">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#capstone">Capstone</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button id="theme-toggle" onclick="toggleTheme()">🌓 Mode</button>
+        </div>
+    </nav>
+</header>
+
+<button onclick="topFunction()" id="backToTop" title="Go to top">↑</button>
+
+<section id="home" class="hero">
+    <span class="label">Business Leadership & Tech</span>
+    <h1>I am Arielle Moon.</h1>
+    <p style="font-size: 1.25rem;">Embodying <b>friendly efficiency</b> to bridge the gap between complex technical systems and intentional, people-focused solutions.</b></p>
+    <div style="margin-top: 2rem;">
+        <span class="tag">48 WPM Average</span>
+        <span class="tag">SQL Logic</span>
+        <span class="tag">Client Liaison</span>
+        <span class="tag">UI/UX Focus</span>
+    </div>
+</section>
+
+<section id="about">
+    <h2 style="margin-bottom: 2rem;">About Me</h2>
+    <div class="card" style="line-height: 1.8;">
+        <p>I help people get from ‘How do I do this?’ to ‘Done.’ Whether I was helping military students navigate paperwork in Germany or managing school operations in Colorado, I’ve always been passionate about being the person that people can rely on to find the clearest path forward.</p>
+        <br>
+        <p>I’m motivated by removing obstacles so that others can focus on succeeding. By consistently building on my operations background, I am strengthening my technical skills to move beyond managing day-to-day tasks. By anticipating what’s next, my goal is to build the systems that make work better, smarter, and easier for everyone involved.
+
+</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <span class="label">Community Role</span>
+            <h3>Growth & Reflection Lead</h3>
+            <p>I thrive on building interpersonal connections with intention. By leading with my authentic self, I foster a team environment where honest conversation allows us to meet goals together.</p>
+        </div>
+        <div class="card">
+            <span class="label">Client Relations</span>
+            <h3>Strategic Liaison</h3>
+            <p>During my time with S.C.O.P.E Solutions, I spearheaded the coordination of client expectations, ensuring a shared technical and professional vision.</p>
+        </div>
+    </div>
+</section>
+
+<section id="capstone">
+    <h2 style="margin-bottom: 2rem;">Capstone & Projects</h2>
+    
+    <span class="label">Personal Featured Project</span>
+    <div class="card" style="border-left: 5px solid var(--primary);">
+        <h3>Shifting Scripter</h3>
+        <p style="margin: 1rem 0;">The visual storyboard for branching narratives. <i>You shift the script.</i></p>
+        <p><b>Solution:</b> I personally built the <b>Front-End User Interface</b> for a SharePoint-based portal. By focusing on intuitive navigation and user experience, we provided a way for users to find answers easily, reducing the overall ticket burden.</p>
+        <div style="margin-top: 1.5rem;">
+            <span class="tag">Front-End Development</span>
+            <span class="tag">User Interface</span>
+        </div>
+    </div>
+
+    <span class="label">I.C Stars Hosted Project</span>
+    <div class="card" style="border-left: 5px solid var(--primary);">
+        <h3>KCPS Support Portal Architecture</h3>
+        <p style="margin: 1rem 0;"><b>Problem:</b> High volumes of IT support tickets submitted to the school board.</p>
+        <p><b>Solution:</b> I personally built the <b>Front-End User Interface</b> for a SharePoint-based portal. By focusing on intuitive navigation and user experience, we provided a way for users to find answers easily, reducing the overall ticket burden.</p>
+        <div style="margin-top: 1.5rem;">
+            <span class="tag">Front-End Development</span>
+            <span class="tag">SharePoint Architecture</span>
+            <span class="tag">Business Strategy</span>
+            <span class="tag">User Interface</span>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <span class="label">The "Click" Moment</span>
+            <h3>SQL & Data Logic</h3>
+            <p>SQL clicked for me as a clean, replicable puzzle. I enjoy the specificity of the language—knowing that with the correct syntax and command, I can organize and retrieve exactly what is needed.</p>
+        </div>
+        <div class="card">
+            <span class="label">Workflow Tools</span>
+            <h3>Seamless Collaboration</h3>
+            <p>I leverage Office 365, versioned workflows, and daily planners to maintain high productivity and ensure seamless touchpoints with my cross-functional team.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact" style="text-align: center;">
+    <span class="label">Connection</span>
+    <h2 style="font-size: 2.5rem;">Values & Future</h2>
+    <p style="max-width: 600px; margin: 1.5rem auto;">I value a team that works to work well together. My career goal is to remain <b>people-focused</b> while navigating the evolving landscape of technology.</p>
+    <div class="footer-links" style="margin: 3rem 0;">
+        <a href="mailto:your-email@example.com">Email Me</a>
+        <a href="https://linkedin.com/in/yourprofile">LinkedIn</a>
+        <a href="https://github.com/yourusername">GitHub</a>
+    </div>
+    <div style="background: var(--primary-light); padding: 1.5rem; border-radius: 8px; display: inline-block; border: 1px solid var(--accent);">
+        <p style="font-size: 0.9rem; color: var(--primary); font-weight: 600;">"I deserve to want more, and I am worth wanting more."</p>
+    </div>
+</section>
+
+<script>
+    function toggleTheme() {
+        const body = document.body;
+        const currentTheme = body.getAttribute('data-theme');
+        if (currentTheme === 'dark') {
+            body.removeAttribute('data-theme');
+            localStorage.setItem('theme', 'light');
+        } else {
+            body.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        }
+    }
+    if (localStorage.getItem('theme') === 'dark') { document.body.setAttribute('data-theme', 'dark'); }
+
+    let mybutton = document.getElementById("backToTop");
+    window.onscroll = function() { if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) { mybutton.classList.add("show"); } else { mybutton.classList.remove("show"); } };
+    function topFunction() { window.scrollTo({top: 0, behavior: 'smooth'}); }
+</script>
+
+</body>
+</html>
